@@ -9,12 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -q -o FloatKeys-Project.zip
+      - name: Patch constants
+        run: sed -i 's/SoftKeyboardController\.SHOW_MODE_/SHOW_MODE_/g' floatkeys/app/src/main/java/com/floatkeys/pc/FloatService.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-                - name: Patch constants
-        run: sed -i 's/SoftKeyboardController\.SHOW_MODE_/SHOW_MODE_/g' floatkeys/app/src/main/java/com/floatkeys/pc/FloatService.java
       - name: Accept Android licenses
         run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - uses: gradle/actions/setup-gradle@v4
